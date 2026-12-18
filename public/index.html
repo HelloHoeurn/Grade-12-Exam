@@ -466,10 +466,14 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!res.ok) {
+          let detail = '';
+          try { detail = (await res.json()).error || ''; } catch (e) {}
+          throw new Error('HTTP ' + res.status + (detail ? ': ' + detail : ''));
+        }
         statusEl.textContent = '✅ បានរក្សាទុកទិន្នន័យក្នុង Neon PostgreSQL រួចរាល់!';
       } catch (err) {
-        statusEl.textContent = '⚠️ មានបញ្ហាក្នុងការរក្សាទុក។ សូមទាញយកឯកសារ .txt ផ្ញើឱ្យគ្រូ។';
+        statusEl.textContent = '⚠️ មានបញ្ហាក្នុងការរក្សាទុក (' + err.message + ')។ សូមទាញយកឯកសារ .txt ផ្ញើឱ្យគ្រូ។';
       }
     }
 
