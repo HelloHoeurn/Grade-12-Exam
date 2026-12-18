@@ -1,0 +1,8 @@
+{
+  "name": "damdek-ict-grade12-exam",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}
